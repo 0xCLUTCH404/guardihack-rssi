@@ -4,3 +4,5 @@
 
 
 @media (prefers-reduced-motion: reduce) { .card:hover { transform: none; } }
+
+@media(max-width:480px){.card{grid-template-columns:1fr}.card-art{height:110px}.play-grid>div:last-child{grid-template-columns:1fr}.result-top{flex-wrap:wrap}.actions{flex-wrap:wrap}nav{flex-wrap:wrap}.stat{padding:14px}.mission-head{gap:12px}}
