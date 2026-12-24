@@ -27,3 +27,7 @@ GitHub Pages : branche main, dossier racine. Aucun outil de compilation nécessa
 Prototype côté navigateur : pas de serveur de jeu, de comptes, de classement partagé ni de protection anti-triche. Les étapes sont fixes ; les choix modifient les indicateurs, le score et les explications. Montants et scores pédagogiques fictifs. Les résultats restent dans le navigateur et peuvent être modifiés localement.
 
 L’intégration à GuardiHack nécessitera une authentification et une validation des décisions, des chronos et des scores côté serveur. Les scénarios doivent être relus avant un usage en compétition.
+
+## Tests manuels
+
+Voir [la checklist de non-régression](TESTING.md) avant de publier une modification.
