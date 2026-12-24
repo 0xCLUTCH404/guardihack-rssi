@@ -4,7 +4,7 @@ Maquette indépendante et interactive de simulations de crise cyber.
 
 ## Démonstration
 
-https://Petit-Homme002.github.io/guardihack-rssi/
+https://0xclutch404.github.io/guardihack-rssi/
 
 Trois scénarios originaux, quatre décisions par scénario :
 
@@ -20,7 +20,7 @@ Ouvrir index.html dans un navigateur récent ou servir ce dossier avec un serveu
 
 ## Hébergement
 
-GitHub Pages : branche main, dossier racine. Aucun outil de compilation nécessaire. Modifier les fichiers sur main met à jour la démo.
+GitHub Pages : branche main, dossier racine. Aucun outil de compilation nécessaire. Vérifier le statut du déploiement dans l’onglet Actions et l’adresse publiée dans Settings → Pages. Modifier les fichiers sur main met à jour la démo.
 
 ## Limites
 
