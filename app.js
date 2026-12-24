@@ -39,7 +39,19 @@ const missions=[
 ]}
 ];
 const KEY='guardihack-rssi-demo-v1';const app=document.querySelector('#app');const modal=document.querySelector('#modal');let storageOK=true;let saved={history:{},active:null};
-try{const raw=JSON.parse(localStorage.getItem(KEY));if(raw&&raw.history&&typeof raw.history==='object'&&!Array.isArray(raw.history)){saved.history=Object.fromEntries(Object.entries(raw.history).filter(([id,h])=>missions.some(m=>m.id===id)&&h&&Number.isFinite(h.score)&&Array.isArray(h.log)));}if(raw?.active&&missions.some(m=>m.id===raw.active.id)&&Number.isInteger(raw.active.step)&&raw.active.step>=0&&raw.active.step<4&&Array.isArray(raw.active.log)&&Array.isArray(raw.active.metrics)&&raw.active.metrics.length===4&&raw.active.metrics.every(Number.isFinite)&&Number.isFinite(raw.active.deadline)&&Number.isFinite(raw.active.budget)&&Number.isFinite(raw.active.points)){saved.active=raw.active;}}catch{storageOK=false;}
+const validMetrics=v=>Array.isArray(v)&&v.length===4&&v.every(n=>Number.isFinite(n)&&n>=0&&n<=100);
+const validLog=v=>Array.isArray(v)&&v.length<=4&&v.every(l=>l&&['title','choice','explanation'].every(k=>typeof l[k]==='string')&&Number.isFinite(l.points)&&Number.isFinite(l.cost));
+const validScore=n=>Number.isFinite(n)&&n>=0&&n<=100;
+const validBudget=n=>Number.isFinite(n)&&n>=0;
+const validFeedback=v=>v===null||(v&&validScore(v.points)&&typeof v.explanation==='string'&&typeof v.timeout==='boolean');
+try {
+ const raw=JSON.parse(localStorage.getItem(KEY));
+ if(raw?.history&&typeof raw.history==='object'&&!Array.isArray(raw.history)){
+  saved.history=Object.fromEntries(Object.entries(raw.history).filter(([id,h])=>missions.some(m=>m.id===id)&&h&&h.id===id&&validScore(h.score)&&validLog(h.log)&&h.log.length===4&&validMetrics(h.metrics)&&validBudget(h.budget)));
+ }
+ const a=raw?.active;
+ if(a&&missions.some(m=>m.id===a.id)&&Number.isInteger(a.step)&&a.step>=0&&a.step<4&&validLog(a.log)&&validMetrics(a.metrics)&&Number.isFinite(a.deadline)&&validBudget(a.budget)&&validScore(a.points)&&validFeedback(a.feedback)&&a.log.length===a.step+(a.feedback?1:0))saved.active=a;
+}catch{storageOK=false;}
 let filter='Tous',query='',view='home',timer=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{storageOK=false;toast('Stockage indisponible : la progression reste dans cette session.');}}
