@@ -35,3 +35,19 @@ test('three distinct missions retain the documented timers and four decisions', 
     }
   }
 });
+
+test('malformed progress starts fresh without marking working storage unavailable', () => {
+  const boundary = source.indexOf("let filter=");
+  assert.ok(boundary > 0);
+  const restore = getItem => vm.runInNewContext(
+    source.slice(0, boundary) + "\n({storageOK, active: saved.active})",
+    { document: { querySelector: () => ({}) }, localStorage: { getItem } },
+    { timeout: 1000 },
+  );
+  const malformed = restore(() => "{broken");
+  assert.equal(malformed.storageOK, true);
+  assert.equal(malformed.active, null);
+  const unavailable = restore(() => { throw new Error("storage blocked"); });
+  assert.equal(unavailable.storageOK, false);
+  assert.equal(unavailable.active, null);
+});
