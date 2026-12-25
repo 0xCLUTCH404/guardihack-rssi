@@ -31,3 +31,9 @@ L’intégration à GuardiHack nécessitera une authentification et une validati
 ## Tests manuels
 
 Voir [la checklist de non-régression](TESTING.md) avant de publier une modification.
+
+## Documentation and contributing
+
+- [Architecture](ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
+- [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
+- [CI runs](https://github.com/0xCLUTCH404/guardihack-rssi/actions)
