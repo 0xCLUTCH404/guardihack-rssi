@@ -35,10 +35,10 @@ try {
  }
  const a=raw?.active;
  if(a&&missions.some(m=>m.id===a.id)&&Number.isInteger(a.step)&&a.step>=0&&a.step<4&&validLog(a.log)&&validMetrics(a.metrics)&&Number.isFinite(a.deadline)&&validBudget(a.budget)&&validScore(a.points)&&validFeedback(a.feedback)&&a.log.length===a.step+(a.feedback?1:0))saved.active=a;
-}catch{storageOK=false;}
+}catch(error){if(!(error instanceof SyntaxError))storageOK=false;}
 let filter='Tous',query='',view='home',timer=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch{storageOK=false;toast('Stockage indisponible : la progression reste dans cette session.');}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(saved));storageOK=true;}catch{storageOK=false;toast('Stockage indisponible : la progression reste dans cette session.');}}
 function toast(t){const el=document.querySelector('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.task);toast.task=setTimeout(()=>el.style.display='none',4200);}
 function navigateHome(){clearInterval(timer);view='home';renderHome();window.scrollTo(0,0);}
 function completed(){return missions.filter(m=>saved.history[m.id]);}
