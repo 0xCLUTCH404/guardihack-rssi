@@ -1,5 +1,7 @@
 # GuardiHack — Cellule RSSI
 
+[![Jouer en ligne](https://img.shields.io/badge/Jouer%20en%20ligne-GitHub%20Pages-70B9AE?style=for-the-badge)](https://0xclutch404.github.io/guardihack-rssi/)
+
 Maquette indépendante et interactive de simulations de crise cyber.
 
 ## Démonstration
