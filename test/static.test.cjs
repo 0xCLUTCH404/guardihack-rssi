@@ -51,3 +51,25 @@ test('malformed progress starts fresh without marking working storage unavailabl
   assert.equal(unavailable.storageOK, false);
   assert.equal(unavailable.active, null);
 });
+
+test('restoring progress rejects scores inconsistent with the decision log', () => {
+  const boundary = source.indexOf("let filter=");
+  const setup = source.slice(0, boundary) + "\n({saved, id: missions[0].id})";
+  const restore = data => vm.runInNewContext(setup, {
+    document: { querySelector: () => ({}) },
+    localStorage: { getItem: () => JSON.stringify(data) },
+  }, { timeout: 1000 });
+  const { id } = restore(null);
+  const entry = { title: "Test", choice: "Test", explanation: "Test", points: 25, cost: 0 };
+  const metrics = [90, 85, 90, 85];
+  const active = { id, step: 0, log: [], metrics, deadline: 1000, budget: 10, points: 99, feedback: null };
+  const history = { [id]: { id, score: 100, log: [{ ...entry, points: 0 }, entry, entry, entry], metrics, budget: 10 } };
+  const invalid = restore({ active, history }).saved;
+  assert.equal(invalid.active, null);
+  assert.equal(Object.keys(invalid.history).length, 0);
+  active.points = 0;
+  history[id].score = 75;
+  const valid = restore({ active, history }).saved;
+  assert.equal(valid.active.points, 0);
+  assert.equal(valid.history[id].score, 75);
+});
