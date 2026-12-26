@@ -25,16 +25,17 @@ const missions=[
 const KEY='guardihack-rssi-demo-v1';const app=document.querySelector('#app');const modal=document.querySelector('#modal');let storageOK=true;let saved={history:{},active:null};
 const validMetrics=v=>Array.isArray(v)&&v.length===4&&v.every(n=>Number.isFinite(n)&&n>=0&&n<=100);
 const validLog=v=>Array.isArray(v)&&v.length<=4&&v.every(l=>l&&['title','choice','explanation'].every(k=>typeof l[k]==='string')&&Number.isFinite(l.points)&&Number.isFinite(l.cost));
+const logScore=log=>log.reduce((total,entry)=>total+entry.points,0);
 const validScore=n=>Number.isFinite(n)&&n>=0&&n<=100;
 const validBudget=n=>Number.isFinite(n)&&n>=0;
 const validFeedback=v=>v===null||(v&&validScore(v.points)&&typeof v.explanation==='string'&&typeof v.timeout==='boolean');
 try {
  const raw=JSON.parse(localStorage.getItem(KEY));
  if(raw?.history&&typeof raw.history==='object'&&!Array.isArray(raw.history)){
-  saved.history=Object.fromEntries(Object.entries(raw.history).filter(([id,h])=>missions.some(m=>m.id===id)&&h&&h.id===id&&validScore(h.score)&&validLog(h.log)&&h.log.length===4&&validMetrics(h.metrics)&&validBudget(h.budget)));
+  saved.history=Object.fromEntries(Object.entries(raw.history).filter(([id,h])=>missions.some(m=>m.id===id)&&h&&h.id===id&&validScore(h.score)&&validLog(h.log)&&h.log.length===4&&h.score===logScore(h.log)&&validMetrics(h.metrics)&&validBudget(h.budget)));
  }
  const a=raw?.active;
- if(a&&missions.some(m=>m.id===a.id)&&Number.isInteger(a.step)&&a.step>=0&&a.step<4&&validLog(a.log)&&validMetrics(a.metrics)&&Number.isFinite(a.deadline)&&validBudget(a.budget)&&validScore(a.points)&&validFeedback(a.feedback)&&a.log.length===a.step+(a.feedback?1:0))saved.active=a;
+ if(a&&missions.some(m=>m.id===a.id)&&Number.isInteger(a.step)&&a.step>=0&&a.step<4&&validLog(a.log)&&validMetrics(a.metrics)&&Number.isFinite(a.deadline)&&validBudget(a.budget)&&validScore(a.points)&&a.points===logScore(a.log)&&validFeedback(a.feedback)&&a.log.length===a.step+(a.feedback?1:0))saved.active=a;
 }catch(error){if(!(error instanceof SyntaxError))storageOK=false;}
 let filter='Tous',query='',view='home',timer=null;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
