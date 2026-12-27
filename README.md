@@ -50,3 +50,5 @@ Voir [la checklist de non-régression](TESTING.md) avant de publier une modifica
 ## Windows Desktop Preview
 
 ![guardihack-rssi Windows interface](docs/screenshots/guardihack-rssi.webp)
+
+*Preview with CLUTCH logo added to the original screenshot; updated runtime capture pending.*
