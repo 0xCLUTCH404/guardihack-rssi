@@ -45,3 +45,8 @@ Voir [la checklist de non-régression](TESTING.md) avant de publier une modifica
 - [Architecture](ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 - [CI runs](https://github.com/0xCLUTCH404/guardihack-rssi/actions)
+
+
+## Windows Desktop Preview
+
+![guardihack-rssi Windows interface](docs/screenshots/guardihack-rssi.webp)
