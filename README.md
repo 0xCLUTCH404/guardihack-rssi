@@ -1,5 +1,9 @@
 # GuardiHack — Cellule RSSI
 
+## Current release — 27 December 2026 · shutdown fix
+
+**Windows x64 (desktop and laptop):** [Download guardihack-rssi.exe](https://github.com/0xCLUTCH404/guardihack-rssi/releases/download/desktop-preview-2026-12-27.2/guardihack-rssi.exe) · [SHA256SUMS.txt](https://github.com/0xCLUTCH404/guardihack-rssi/releases/download/desktop-preview-2026-12-27.2/SHA256SUMS.txt) · [Release details](https://github.com/0xCLUTCH404/guardihack-rssi/releases/tag/desktop-preview-2026-12-27.2). Verify the checksum before running. The portable executable is unsigned; source files are for developers. Microsoft Edge WebView2 Runtime is required; the browser edition remains available.
+
 ## Windows desktop edition
 
 The existing local web project has a separate CLUTCH red, white and black desktop theme. The Windows application uses WebView2 and the original JavaScript. Install Python 3.10+ and the Microsoft Edge WebView2 Runtime, then `py -3 -m pip install pywebview==6.2.1` and double-click `Launch-Windows.cmd`. The desktop window uses a private session, so saved browser progress does not carry over between sessions. The existing browser version remains unchanged.
@@ -47,8 +51,3 @@ Voir [la checklist de non-régression](TESTING.md) avant de publier une modifica
 - [CI runs](https://github.com/0xCLUTCH404/guardihack-rssi/actions)
 
 
-## Windows Desktop Preview
-
-![guardihack-rssi Windows interface](docs/screenshots/guardihack-rssi.webp)
-
-*Preview with CLUTCH logo added to the original screenshot; updated runtime capture pending.*
