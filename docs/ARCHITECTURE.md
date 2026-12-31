@@ -14,4 +14,4 @@ Educational simulation with fictional incidents and scores. No backend, account,
 
 Open the demo locally, complete each scenario, test reload/keyboard/mobile, and record results using [TESTING.md](TESTING.md). Automated checks cover JavaScript syntax and static mission structure, not real browser interaction.
 
-See [technical guide](docs/technical-guide.md) and [security policy](SECURITY.md).
+See [technical guide](technical-guide.md) and [security policy](../SECURITY.md).

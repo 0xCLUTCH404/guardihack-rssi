@@ -6,10 +6,10 @@ const vm = require('node:vm');
 
 const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const source = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+const source = fs.readFileSync(path.join(root, 'src/app.js'), 'utf8');
 
 test('HTML loads local assets and declares essential accessible containers', () => {
-  for (const asset of ['style.css', 'app.js']) {
+  for (const asset of ['assets/style.css', 'src/app.js']) {
     assert.ok(html.includes('="' + asset + '"'));
     assert.ok(fs.statSync(path.join(root, asset)).size > 0);
   }
