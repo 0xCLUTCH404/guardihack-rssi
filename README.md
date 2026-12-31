@@ -6,9 +6,9 @@
 
 ## Windows desktop edition
 
-The existing local web project has a separate CLUTCH red, white and black desktop theme. The Windows application uses WebView2 and the original JavaScript. Install Python 3.10+ and the Microsoft Edge WebView2 Runtime, then `py -3 -m pip install pywebview==6.2.1` and double-click `Launch-Windows.cmd`. The desktop window uses a private session, so saved browser progress does not carry over between sessions. The existing browser version remains unchanged.
+The existing local web project has a separate CLUTCH red, white and black desktop theme. The Windows application uses WebView2 and the original JavaScript. Install Python 3.10+ and the Microsoft Edge WebView2 Runtime, then `py -3 -m pip install pywebview==6.2.1` and double-click `scripts/Launch-Windows.cmd`. The desktop window uses a private session, so saved browser progress does not carry over between sessions. The existing browser version remains unchanged.
 
-Run `Build-Windows.cmd` to package the desktop edition or check [Windows Actions artifacts](https://github.com/0xCLUTCH404/guardihack-rssi/actions/workflows/desktop-windows.yml) after a successful build. The executable requires the WebView2 Runtime.
+Run `scripts/Build-Windows.cmd` to package the desktop edition or check [Windows Actions artifacts](https://github.com/0xCLUTCH404/guardihack-rssi/actions/workflows/desktop-windows.yml) after a successful build. The executable requires the WebView2 Runtime.
 
 [![Jouer en ligne](https://img.shields.io/badge/Jouer%20en%20ligne-GitHub%20Pages-70B9AE?style=for-the-badge)](https://0xclutch404.github.io/guardihack-rssi/)
 
@@ -42,11 +42,11 @@ L’intégration à GuardiHack nécessitera une authentification et une validati
 
 ## Tests manuels
 
-Voir [la checklist de non-régression](TESTING.md) avant de publier une modification.
+Voir [la checklist de non-régression](docs/TESTING.md) avant de publier une modification.
 
 ## Documentation and contributing
 
-- [Architecture](ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
+- [Architecture](docs/ARCHITECTURE.md) · [Technical guide](docs/technical-guide.md)
 - [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 - [CI runs](https://github.com/0xCLUTCH404/guardihack-rssi/actions)
 
